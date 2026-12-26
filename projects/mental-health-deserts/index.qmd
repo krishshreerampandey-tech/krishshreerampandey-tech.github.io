@@ -1,0 +1,50 @@
+---
+title: "Mental Health Deserts: Who Can't Reach a Prescriber?"
+description: "An interactive map of how far Californians have to drive to reach a psychiatrist or psychiatric nurse practitioner who takes Medicare."
+date: 2026-12-26
+categories: [healthcare, interactive, geospatial, python]
+toc: false
+page-layout: full
+resources:
+  - deserts.json
+  - deserts.js
+---
+
+::: {.column-page}
+
+[Drag the slider · switch views · click a county]{.kicker}
+
+```{=html}
+<div id="mhd"><p>Loading the map…</p></div>
+<script src="deserts.js" defer></script>
+```
+
+:::
+
+## What the map shows
+
+**Most Californians are close to a prescriber; the gaps are concentrated and rural.** The median resident is about 4 minutes from the nearest psychiatrist or psychiatric nurse practitioner who takes Medicare. But **526,287 people (1.3%) have none within a 30-minute drive**, and 73,907 have none within an hour. In Trinity County, 56% of residents have none within 30 minutes; in Mono, 45%.
+
+**The biggest numbers are in the Central Valley, not the mountains.** Fresno (63,303 people) and Kern (57,925) have the most residents without a prescriber in 30 minutes; each has more than the eight hardest-hit rural counties combined (about 54,000). Measured as competition-adjusted access, **Merced County has 1.6 prescribers per 100,000 people within 30 minutes, versus 31.3 in San Francisco, a 19-fold gap.**
+
+**Nurse practitioners are holding the line.** Count psychiatrists alone and the 30-minute desert grows from 526,287 to 812,818 people: psychiatric NPs are the only prescriber within reach for about 287,000 Californians.
+
+**Federal shortage maps miss most of it.** Only **43%** of people in a 30-minute desert live in a federally designated mental health shortage area (54% at 60 minutes).
+
+**Directory errors make deserts bigger.** Using [Ghost Networks](../ghost-networks/index.qmd)' finding that roughly a quarter of these Medicare listings aren't usable offices (wrong address or a telehealth company's headquarters), the 30-minute desert grows **63%, to about 860,000 people**. That adjustment rests on a small verified sample (plausible range 15–35% of listings), so treat it as a sensitivity check, not a precise count.
+
+## How I built it
+
+- **Prescribers:** 4,287 psychiatrists and 2,030 psychiatric nurse practitioners listed in Medicare's Doctors & Clinicians file (Dec 2026), at 2,616 geocoded practice locations (US Census geocoder; 8% placed at their ZIP code's center).
+- **People:** all 9,129 California census tracts, starting from each tract's 2020 population-weighted center (39.5 million residents).
+- **Drive times:** real road routing with an open-source engine (OSRM) on the OpenStreetMap road network, about 24 million tract-to-location trips, computed locally. Times assume free-flowing traffic, so real trips are often longer.
+- **Access score:** the two-step floating catchment area method (2SFCA), standard in health-geography research: each prescriber's capacity is shared among everyone within reach, so a single psychiatrist surrounded by a million people doesn't count as good access.
+- **Shortage areas:** HRSA's current mental health HPSA designations (designated or proposed for withdrawal), by census tract and county.
+- **Map:** each pixel is about 3.5 km across and fades when few people live there, so empty land doesn't dominate the picture. Only aggregate numbers are shown; no individual provider appears anywhere.
+- **Stack:** Python, DuckDB, Polars, NumPy, OSRM, vanilla JavaScript + Canvas.
+
+## Limitations
+
+Only Medicare-listed prescribers are counted, so clinicians who see only private or Medi-Cal patients are missing, and listing doesn't mean a clinician is accepting new patients. Providers across the Nevada, Oregon and Arizona borders aren't included, which overstates deserts near the state line (Lake Tahoe and the Colorado River area). Telehealth can close some gaps, but most medication management still needs an in-person visit at some point.
+
+

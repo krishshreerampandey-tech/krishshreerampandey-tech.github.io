@@ -85,3 +85,59 @@ table { font-variant-numeric: tabular-nums; }
 .px-caption { display: block; line-height: 1.5; }
 .px-stats p { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin: 0; }
 .px-stats span { white-space: nowrap; }
+
+/* ---------- mental health deserts interactive ---------- */
+#mhd { margin: 1.5rem 0 2rem; }
+.mhd-head { font-size: 1.2rem; line-height: 1.5; margin-bottom: 1rem; min-height: 3.6em; }
+.mhd-head .hl, #mhd .hl { color: var(--px-orange); }
+.mhd-controls { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; align-items: center; padding: 0.8rem 0;
+  border-top: 1px solid var(--px-line); border-bottom: 1px solid var(--px-line); margin-bottom: 1rem; }
+.mhd-slider { display: flex; align-items: center; gap: 0.7rem; margin: 0; }
+.mhd-slider .kicker { margin: 0; }
+.mhd-slider input { width: 220px; accent-color: var(--px-blue); }
+.mhd-slider b { font-family: "Silkscreen", monospace; font-weight: 400; min-width: 4.5em; }
+.mhd-seg { display: inline-flex; border: 2px solid var(--px-ink); box-shadow: 3px 3px 0 var(--px-shadow); }
+.mhd-seg button, .mhd-toggle { font-family: "Silkscreen", monospace; font-size: 0.78rem; padding: 0.4rem 0.75rem;
+  background: var(--px-surface); color: var(--px-ink); border: 0; cursor: pointer; }
+.mhd-seg button + button { border-left: 2px solid var(--px-ink); }
+.mhd-seg button[aria-pressed="true"], .mhd-toggle[aria-pressed="true"] { background: var(--px-blue); color: #fff; }
+.mhd-toggle { border: 2px solid var(--px-ink); box-shadow: 3px 3px 0 var(--px-shadow); }
+.mhd-seg button:focus-visible, .mhd-toggle:focus-visible { outline: 2px dashed var(--px-orange); outline-offset: 2px; }
+.mhd-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr); gap: 1.8rem; align-items: start; }
+.mhd-mapwrap { position: relative; }
+.mhd-map { display: block; image-rendering: pixelated; cursor: crosshair; max-width: 100%; }
+.mhd-tip { position: absolute; pointer-events: none; background: var(--px-surface); color: var(--px-ink);
+  border: 2px solid var(--px-ink); box-shadow: 3px 3px 0 var(--px-shadow); padding: 0.5rem 0.65rem;
+  font-size: 0.8rem; line-height: 1.45; width: 215px; z-index: 5; }
+.mhd-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; margin-top: 0.8rem;
+  font-family: "JetBrains Mono", monospace; font-size: 0.7rem; color: var(--px-muted); }
+.mhd-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.mhd-legend i { width: 11px; height: 11px; display: inline-block; }
+.mhd-legend .lab { width: 100%; margin-top: 0.2rem; }
+.mhd-card { border: 2px solid var(--px-ink); background: var(--px-surface); padding: 1rem 1.1rem;
+  box-shadow: 5px 5px 0 var(--px-shadow); position: sticky; top: 80px; }
+.mhd-card h3 { font-family: "Silkscreen", monospace; font-size: 1.05rem; margin: 0.2rem 0 0.8rem; }
+.mhd-card dl { margin: 0 0 0.6rem; font-size: 0.88rem; }
+.mhd-card dt { color: var(--px-muted); font-weight: 400; font-size: 0.76rem; margin-top: 0.55rem; }
+.mhd-card dd { margin: 0; font-variant-numeric: tabular-nums; }
+.mhd-curve { margin: 2rem 0 1rem; max-width: 640px; }
+.mhd-curve svg { width: 100%; height: auto; font-family: "JetBrains Mono", monospace; font-size: 11px; }
+.mhd-curve text { fill: var(--px-muted); }
+.mhd-curve .g { stroke: var(--px-line); }
+.mhd-curve .cur { stroke: var(--px-muted); stroke-dasharray: 3 3; }
+.mhd-curve .l1 { fill: none; stroke: var(--px-orange); stroke-width: 2; }
+.mhd-curve .l2 { fill: none; stroke: var(--px-blue); stroke-width: 2; stroke-dasharray: 5 3; }
+.mhd-curve .t1, .mhd-curve .t2 { fill: var(--px-ink); }
+.mhd-tablewrap summary { font-family: "Silkscreen", monospace; cursor: pointer; margin: 1rem 0 0.6rem; }
+.mhd-table { max-height: 420px; overflow: auto; border: 1px solid var(--px-line); }
+.mhd-table table { width: 100%; font-size: 0.82rem; margin: 0; }
+.mhd-table th { position: sticky; top: 0; background: var(--px-surface); cursor: pointer; font-weight: 500;
+  font-size: 0.74rem; color: var(--px-muted); white-space: nowrap; }
+.mhd-table td:not(:first-child), .mhd-table th:not(:first-child) { text-align: right; }
+.mhd-table tbody tr { cursor: pointer; }
+.mhd-table tbody tr:hover { background: var(--px-line); }
+@media (max-width: 900px) { .mhd-body { grid-template-columns: 1fr; } .mhd-card { position: static; } }
+.mhd-key { display: flex; gap: 1.2rem; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--px-muted); margin: 0.2rem 0 0.4rem; }
+.mhd-key span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.mhd-key i { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--px-orange); }
+.mhd-key i.k2 { border-top: 2px dashed var(--px-blue); }
