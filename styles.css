@@ -1,0 +1,143 @@
+/* ---------- pixel accents on a clean base ---------- */
+.px, h1.title, .quarto-title h1, h1, h2,
+.navbar-brand .navbar-title, .listing-title, .quarto-listing .listing-title {
+  font-family: "Silkscreen", "JetBrains Mono", monospace;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+h2 { font-size: 1.35rem; margin-top: 2.2rem; border-bottom: none !important; }
+h2::before {            /* little pixel bullet */
+  content: ""; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.55em;
+  background: var(--px-orange); vertical-align: 0.12em;
+  box-shadow: 0.55em 0 0 var(--px-blue);
+  margin-right: 1.15em;
+}
+.navbar { border-bottom: 1px solid var(--px-line); }
+.navbar-brand .navbar-title { font-size: 1.05rem; }
+.navbar-brand .navbar-title::before {
+  content: ""; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.6em;
+  background: var(--px-orange); vertical-align: 0.05em;
+}
+.kicker, .listing-categories .listing-category, .quarto-category, .quarto-title-meta-heading {
+  font-family: "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: 0.08em;
+}
+.quarto-category, .listing-categories .listing-category {
+  border-radius: 0 !important; border: 1px solid var(--px-line) !important; font-size: 0.68rem;
+}
+
+/* ---------- pixel buttons: square corners + stepped shadow ---------- */
+.px-btn, .btn {
+  border-radius: 0 !important; font-family: "Silkscreen", monospace; font-size: 0.85rem;
+  padding: 0.5rem 0.95rem; border: 2px solid var(--px-ink) !important;
+  box-shadow: 3px 3px 0 var(--px-shadow); transition: transform .08s, box-shadow .08s;
+  text-decoration: none !important; display: inline-block; margin: 0 0.5rem 0.6rem 0;
+}
+.px-btn { color: var(--px-ink) !important; background: var(--px-surface); }
+.px-btn.primary, .btn-primary { background: var(--px-blue) !important; color: #fff !important; border-color: var(--px-blue) !important; }
+.btn-outline-primary { background: var(--px-surface) !important; color: var(--px-ink) !important; }
+.px-btn:hover, .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--px-shadow); }
+.px-btn:active, .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--px-shadow); }
+.px-btn:focus-visible, .btn:focus-visible { outline: 2px dashed var(--px-orange); outline-offset: 3px; }
+
+/* ---------- home hero ---------- */
+.px-hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; margin: 2.5rem 0 1rem; }
+.px-hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.3rem); line-height: 1.1; margin: 0.3rem 0 1.2rem; }
+.px-hero h1::before, .px-hero h2::before { display: none; }
+.px-hero .kicker { color: var(--px-muted); font-size: 0.78rem; }
+.px-hero p { font-size: 1.04rem; line-height: 1.65; }
+.px-hero-map figure, .px-hero-map { margin: 0; }
+.px-map { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto; }
+.px-map .l0 rect { fill: var(--px-l0); } .px-map .l1 rect { fill: var(--px-l1); }
+.px-map .l2 rect { fill: var(--px-l2); } .px-map .l3 rect { fill: var(--px-l3); }
+.px-map .l4 rect { fill: var(--px-l4); } .px-map .l5 rect { fill: var(--px-l5); }
+.px-map g:hover rect { fill: var(--px-orange); }
+.px-map rect.glow { fill: var(--px-orange); animation: px-pulse 3.2s steps(4) infinite; }
+@keyframes px-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .px-map rect.glow { animation: none; } }
+.px-legend { display: flex; align-items: center; gap: 0.35rem; justify-content: center;
+  font-family: "JetBrains Mono", monospace; font-size: 0.7rem; color: var(--px-muted); margin-top: 0.9rem; }
+.px-legend i { width: 10px; height: 10px; display: inline-block; }
+.px-caption { font-size: 0.8rem; color: var(--px-muted); text-align: center; max-width: 420px; margin: 0.5rem auto 0; line-height: 1.5; }
+
+/* ---------- featured project card ---------- */
+.px-card { border: 2px solid var(--px-ink); background: var(--px-surface); padding: 1.4rem 1.5rem 0.9rem;
+  box-shadow: 5px 5px 0 var(--px-shadow); margin: 1rem 0 2rem; }
+.px-card h3 { font-family: "Silkscreen", monospace; font-size: 1.15rem; margin: 0.25rem 0 0.6rem; }
+.px-stats { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; margin: 0.9rem 0 1rem;
+  font-family: "JetBrains Mono", monospace; font-size: 0.82rem; color: var(--px-muted); }
+.px-stats b { color: var(--px-ink); font-weight: 500; }
+.px-stats .hl { color: var(--px-orange); }
+
+/* ---------- listings + tables ---------- */
+.quarto-listing-default .quarto-post { border-bottom: 1px dashed var(--px-line); padding-bottom: 1.2rem; }
+.quarto-post .thumbnail img { border: 1px solid var(--px-line); }
+table { font-variant-numeric: tabular-nums; }
+.quarto-title-banner { border-bottom: 1px solid var(--px-line); }
+
+@media (max-width: 860px) {
+  .px-hero { grid-template-columns: 1fr; gap: 1.5rem; }
+  .px-map { max-width: 320px; }
+}
+
+/* ---------- fixes ---------- */
+.navbar-brand .navbar-title { text-transform: uppercase; }
+.kicker { display: block; font-size: 0.74rem; color: var(--px-muted); margin-bottom: 0.2rem; }
+.px-caption { display: block; line-height: 1.5; }
+.px-stats p { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin: 0; }
+.px-stats span { white-space: nowrap; }
+
+/* ---------- mental health deserts interactive ---------- */
+#mhd { margin: 1.5rem 0 2rem; }
+.mhd-head { font-size: 1.2rem; line-height: 1.5; margin-bottom: 1rem; min-height: 3.6em; }
+.mhd-head .hl, #mhd .hl { color: var(--px-orange); }
+.mhd-controls { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; align-items: center; padding: 0.8rem 0;
+  border-top: 1px solid var(--px-line); border-bottom: 1px solid var(--px-line); margin-bottom: 1rem; }
+.mhd-slider { display: flex; align-items: center; gap: 0.7rem; margin: 0; }
+.mhd-slider .kicker { margin: 0; }
+.mhd-slider input { width: 220px; accent-color: var(--px-blue); }
+.mhd-slider b { font-family: "Silkscreen", monospace; font-weight: 400; min-width: 4.5em; }
+.mhd-seg { display: inline-flex; border: 2px solid var(--px-ink); box-shadow: 3px 3px 0 var(--px-shadow); }
+.mhd-seg button, .mhd-toggle { font-family: "Silkscreen", monospace; font-size: 0.78rem; padding: 0.4rem 0.75rem;
+  background: var(--px-surface); color: var(--px-ink); border: 0; cursor: pointer; }
+.mhd-seg button + button { border-left: 2px solid var(--px-ink); }
+.mhd-seg button[aria-pressed="true"], .mhd-toggle[aria-pressed="true"] { background: var(--px-blue); color: #fff; }
+.mhd-toggle { border: 2px solid var(--px-ink); box-shadow: 3px 3px 0 var(--px-shadow); }
+.mhd-seg button:focus-visible, .mhd-toggle:focus-visible { outline: 2px dashed var(--px-orange); outline-offset: 2px; }
+.mhd-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr); gap: 1.8rem; align-items: start; }
+.mhd-mapwrap { position: relative; }
+.mhd-map { display: block; image-rendering: pixelated; cursor: crosshair; max-width: 100%; }
+.mhd-tip { position: absolute; pointer-events: none; background: var(--px-surface); color: var(--px-ink);
+  border: 2px solid var(--px-ink); box-shadow: 3px 3px 0 var(--px-shadow); padding: 0.5rem 0.65rem;
+  font-size: 0.8rem; line-height: 1.45; width: 215px; z-index: 5; }
+.mhd-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; margin-top: 0.8rem;
+  font-family: "JetBrains Mono", monospace; font-size: 0.7rem; color: var(--px-muted); }
+.mhd-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.mhd-legend i { width: 11px; height: 11px; display: inline-block; }
+.mhd-legend .lab { width: 100%; margin-top: 0.2rem; }
+.mhd-card { border: 2px solid var(--px-ink); background: var(--px-surface); padding: 1rem 1.1rem;
+  box-shadow: 5px 5px 0 var(--px-shadow); position: sticky; top: 80px; }
+.mhd-card h3 { font-family: "Silkscreen", monospace; font-size: 1.05rem; margin: 0.2rem 0 0.8rem; }
+.mhd-card dl { margin: 0 0 0.6rem; font-size: 0.88rem; }
+.mhd-card dt { color: var(--px-muted); font-weight: 400; font-size: 0.76rem; margin-top: 0.55rem; }
+.mhd-card dd { margin: 0; font-variant-numeric: tabular-nums; }
+.mhd-curve { margin: 2rem 0 1rem; max-width: 640px; }
+.mhd-curve svg { width: 100%; height: auto; font-family: "JetBrains Mono", monospace; font-size: 11px; }
+.mhd-curve text { fill: var(--px-muted); }
+.mhd-curve .g { stroke: var(--px-line); }
+.mhd-curve .cur { stroke: var(--px-muted); stroke-dasharray: 3 3; }
+.mhd-curve .l1 { fill: none; stroke: var(--px-orange); stroke-width: 2; }
+.mhd-curve .l2 { fill: none; stroke: var(--px-blue); stroke-width: 2; stroke-dasharray: 5 3; }
+.mhd-curve .t1, .mhd-curve .t2 { fill: var(--px-ink); }
+.mhd-tablewrap summary { font-family: "Silkscreen", monospace; cursor: pointer; margin: 1rem 0 0.6rem; }
+.mhd-table { max-height: 420px; overflow: auto; border: 1px solid var(--px-line); }
+.mhd-table table { width: 100%; font-size: 0.82rem; margin: 0; }
+.mhd-table th { position: sticky; top: 0; background: var(--px-surface); cursor: pointer; font-weight: 500;
+  font-size: 0.74rem; color: var(--px-muted); white-space: nowrap; }
+.mhd-table td:not(:first-child), .mhd-table th:not(:first-child) { text-align: right; }
+.mhd-table tbody tr { cursor: pointer; }
+.mhd-table tbody tr:hover { background: var(--px-line); }
+@media (max-width: 900px) { .mhd-body { grid-template-columns: 1fr; } .mhd-card { position: static; } }
+.mhd-key { display: flex; gap: 1.2rem; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--px-muted); margin: 0.2rem 0 0.4rem; }
+.mhd-key span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.mhd-key i { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--px-orange); }
+.mhd-key i.k2 { border-top: 2px dashed var(--px-blue); }

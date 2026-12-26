@@ -1,0 +1,135 @@
+[
+  {
+    "objectID": "projects/llm-pricing-research/index.html",
+    "href": "projects/llm-pricing-research/index.html",
+    "title": "LLM Pricing & Economics Research",
+    "section": "",
+    "text": "As a remote Research Assistant at the University of Maryland (June to August 2026), I researched the pricing and economics of large language models.\nA fuller write-up is coming soon."
+  },
+  {
+    "objectID": "projects/mental-health-deserts/index.html",
+    "href": "projects/mental-health-deserts/index.html",
+    "title": "Mental Health Deserts: Who Can’t Reach a Prescriber?",
+    "section": "",
+    "text": "Drag the slider · switch views · click a county\nLoading the map…"
+  },
+  {
+    "objectID": "projects/mental-health-deserts/index.html#what-the-map-shows",
+    "href": "projects/mental-health-deserts/index.html#what-the-map-shows",
+    "title": "Mental Health Deserts: Who Can’t Reach a Prescriber?",
+    "section": "What the map shows",
+    "text": "What the map shows\nMost Californians are close to a prescriber; the gaps are concentrated and rural. The median resident is about 4 minutes from the nearest psychiatrist or psychiatric nurse practitioner who takes Medicare. But 526,287 people (1.3%) have none within a 30-minute drive, and 73,907 have none within an hour. In Trinity County, 56% of residents have none within 30 minutes; in Mono, 45%.\nThe biggest numbers are in the Central Valley, not the mountains. Fresno (63,303 people) and Kern (57,925) have the most residents without a prescriber in 30 minutes; each has more than the eight hardest-hit rural counties combined (about 54,000). Measured as competition-adjusted access, Merced County has 1.6 prescribers per 100,000 people within 30 minutes, versus 31.3 in San Francisco, a 19-fold gap.\nNurse practitioners are holding the line. Count psychiatrists alone and the 30-minute desert grows from 526,287 to 812,818 people: psychiatric NPs are the only prescriber within reach for about 287,000 Californians.\nFederal shortage maps miss most of it. Only 43% of people in a 30-minute desert live in a federally designated mental health shortage area (54% at 60 minutes).\nDirectory errors make deserts bigger. Using Ghost Networks’ finding that roughly a quarter of these Medicare listings aren’t usable offices (wrong address or a telehealth company’s headquarters), the 30-minute desert grows 63%, to about 860,000 people. That adjustment rests on a small verified sample (plausible range 15–35% of listings), so treat it as a sensitivity check, not a precise count."
+  },
+  {
+    "objectID": "projects/mental-health-deserts/index.html#how-i-built-it",
+    "href": "projects/mental-health-deserts/index.html#how-i-built-it",
+    "title": "Mental Health Deserts: Who Can’t Reach a Prescriber?",
+    "section": "How I built it",
+    "text": "How I built it\n\nPrescribers: 4,287 psychiatrists and 2,030 psychiatric nurse practitioners listed in Medicare’s Doctors & Clinicians file (Dec 2026), at 2,616 geocoded practice locations (US Census geocoder; 8% placed at their ZIP code’s center).\nPeople: all 9,129 California census tracts, starting from each tract’s 2020 population-weighted center (39.5 million residents).\nDrive times: real road routing with an open-source engine (OSRM) on the OpenStreetMap road network, about 24 million tract-to-location trips, computed locally. Times assume free-flowing traffic, so real trips are often longer.\nAccess score: the two-step floating catchment area method (2SFCA), standard in health-geography research: each prescriber’s capacity is shared among everyone within reach, so a single psychiatrist surrounded by a million people doesn’t count as good access.\nShortage areas: HRSA’s current mental health HPSA designations (designated or proposed for withdrawal), by census tract and county.\nMap: each pixel is about 3.5 km across and fades when few people live there, so empty land doesn’t dominate the picture. Only aggregate numbers are shown; no individual provider appears anywhere.\nStack: Python, DuckDB, Polars, NumPy, OSRM, vanilla JavaScript + Canvas."
+  },
+  {
+    "objectID": "projects/mental-health-deserts/index.html#limitations",
+    "href": "projects/mental-health-deserts/index.html#limitations",
+    "title": "Mental Health Deserts: Who Can’t Reach a Prescriber?",
+    "section": "Limitations",
+    "text": "Limitations\nOnly Medicare-listed prescribers are counted, so clinicians who see only private or Medi-Cal patients are missing, and listing doesn’t mean a clinician is accepting new patients. Providers across the Nevada, Oregon and Arizona borders aren’t included, which overstates deserts near the state line (Lake Tahoe and the Colorado River area). Telehealth can close some gaps, but most medication management still needs an in-person visit at some point.\nCode on GitHub"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "\nKrishPandey\n",
+    "section": "",
+    "text": "Provider data · Statistics · Product\n\nHi! I’m Krish Pandey, an undergraduate studying Statistics & Data Science at UC Santa Barbara. I’m interested in AI, product development, and data-driven decision making: figuring out what’s worth building, then using data to know whether it’s working.\nRight now I’m a Product Intern at Leap Orbit, where I’m writing the product requirements for a new healthcare product. I’m also a Resident Assistant at UCSB and lead STEM outreach for K-8 students with WEMech.\nProjects LinkedIn GitHub Email\n\n\nPixel map of CaliforniaEach block is shaded by how often the NPI Registry and Medicare disagree on clinician addresses in that county, from the Ghost Networks project. Darker means more disagreement.Alameda County: 55% of addresses disagreeAlpine County: too few clinicians to showAmador County: 38% of addresses disagreeButte County: 48% of addresses disagreeCalaveras County: 57% of addresses disagreeColusa County: too few clinicians to showContra Costa County: 50% of addresses disagreeDel Norte County: 36% of addresses disagreeEl Dorado County: 44% of addresses disagreeFresno County: 50% of addresses disagreeGlenn County: 51% of addresses disagreeHumboldt County: 46% of addresses disagreeImperial County: 47% of addresses disagreeInyo County: too few clinicians to showKern County: 56% of addresses disagreeKings County: 58% of addresses disagreeLake County: 57% of addresses disagreeLassen County: 63% of addresses disagreeLos Angeles County: 50% of addresses disagreeMadera County: 57% of addresses disagreeMarin County: 61% of addresses disagreeMariposa County: too few clinicians to showMendocino County: 48% of addresses disagreeMerced County: 53% of addresses disagreeModoc County: too few clinicians to showMono County: 40% of addresses disagreeMonterey County: 36% of addresses disagreeNapa County: 47% of addresses disagreeNevada County: 42% of addresses disagreeOrange County: 48% of addresses disagreePlacer County: 49% of addresses disagreePlumas County: 39% of addresses disagreeRiverside County: 48% of addresses disagreeSacramento County: 60% of addresses disagreeSan Benito County: 42% of addresses disagreeSan Bernardino County: 53% of addresses disagreeSan Diego County: 46% of addresses disagreeSan Joaquin County: 52% of addresses disagreeSan Luis Obispo County: 37% of addresses disagreeSan Mateo County: 46% of addresses disagreeSanta Barbara County: 44% of addresses disagreeSanta Clara County: 41% of addresses disagreeSanta Cruz County: 37% of addresses disagreeShasta County: 43% of addresses disagreeSierra County: too few clinicians to showSiskiyou County: 53% of addresses disagreeSolano County: 52% of addresses disagreeSonoma County: 49% of addresses disagreeStanislaus County: 52% of addresses disagreeSutter County: 39% of addresses disagreeTehama County: 53% of addresses disagreeTrinity County: too few clinicians to showTulare County: 56% of addresses disagreeTuolumne County: 46% of addresses disagreeVentura County: 46% of addresses disagreeYolo County: 59% of addresses disagreeYuba County: 54% of addresses disagree\nfewer\n  \n  more disagreement\nCalifornia, one block at a time: how often clinician addresses disagree between the NPI Registry and Medicare, by county. Hover a block to see its county."
+  },
+  {
+    "objectID": "index.html#featured-project",
+    "href": "index.html#featured-project",
+    "title": "\nKrishPandey\n",
+    "section": "Featured project",
+    "text": "Featured project\n\nHealthcare · Data analysis · Python\n\nGhost Networks\nI compared every California clinician’s address in the national NPI Registry against Medicare’s directory to measure how often provider directories point patients to the wrong place, and which source is wrong.\n\n1.2M NPI records parsed 145,924 clinicians matched 59% mental health mismatch 52% verified real errors\n\nRead the write-up Live dashboard Code\n\n\nTake a look at my work on the Projects page, or feel free to reach out. I’d love to connect!"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "University of California, Santa Barbara | B.S. Statistics & Data Science, expected 2029"
+  },
+  {
+    "objectID": "about.html#education",
+    "href": "about.html#education",
+    "title": "About",
+    "section": "",
+    "text": "University of California, Santa Barbara | B.S. Statistics & Data Science, expected 2029"
+  },
+  {
+    "objectID": "about.html#experience",
+    "href": "about.html#experience",
+    "title": "About",
+    "section": "Experience",
+    "text": "Experience\nProduct Intern, Leap Orbit | Columbia, MD | Aug 2026 to present\nWriting the product requirements for a new healthcare product, from early research through scoping the first release.\nResident Assistant, UC Santa Barbara | Aug 2026 to present\nSupporting residents across two floors of San Miguel Hall.\nResearch Assistant, University of Maryland | Remote | Jun to Aug 2026\nResearched the pricing and economics of large language models.\nProject Lead, WEMech | Oct 2025 to present\nLeading STEM education activities for K-8 students."
+  },
+  {
+    "objectID": "about.html#skills",
+    "href": "about.html#skills",
+    "title": "About",
+    "section": "Skills",
+    "text": "Skills\n\nProgramming: Python, Java, JavaScript\nLanguages: English (native), French (working proficiency)"
+  },
+  {
+    "objectID": "about.html#outside-the-classroom",
+    "href": "about.html#outside-the-classroom",
+    "title": "About",
+    "section": "Outside the Classroom",
+    "text": "Outside the Classroom\nI’m a member of Theta Nu Kappa, a multicultural and academic fraternity, and have served on the San Nicolas Hall Residence Council. Back home in Maryland I’ve volunteered with the Howard County Food Bank and at Miller Library, where I taught computer science to kids."
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Mental Health Deserts: Who Can’t Reach a Prescriber?\n\n\n\nAn interactive map of how far Californians have to drive to reach a psychiatrist or psychiatric nurse practitioner who takes Medicare.\n\n\n\n\n\n\nDec 26, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nGhost Networks: Auditing California’s Provider Directories\n\n\n\nI compared every California clinician’s address in the national NPI Registry against Medicare’s directory. For mental health providers, they disagree 59% of the time.\n\n\n\n\n\n\nDec 25, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nLLM Pricing & Economics Research\n\n\n\nSummer research at the University of Maryland on how large language models are priced.\n\n\n\n\n\n\nAug 1, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nWEMech STEM Outreach\n\n\n\nLeading hands-on STEM education activities for K-8 students.\n\n\n\n\n\n\nOct 1, 2025\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "projects/ghost-networks/index.html",
+    "href": "projects/ghost-networks/index.html",
+    "title": "Ghost Networks: Auditing California’s Provider Directories",
+    "section": "",
+    "text": "Live dashboard Code on GitHub"
+  },
+  {
+    "objectID": "projects/ghost-networks/index.html#the-question",
+    "href": "projects/ghost-networks/index.html#the-question",
+    "title": "Ghost Networks: Auditing California’s Provider Directories",
+    "section": "The question",
+    "text": "The question\n“Ghost networks” are provider directories full of clinicians who have moved, retired or never answer the phone. The problem is worst in mental health care, where a patient in crisis calls a number that no longer works. Insurer directories are built partly from two government sources: the national NPI Registry and Medicare’s provider directory.\nSo I asked: how often do those two sources disagree about where a California clinician practices, and when they do, which one is wrong?"
+  },
+  {
+    "objectID": "projects/ghost-networks/index.html#what-i-found",
+    "href": "projects/ghost-networks/index.html#what-i-found",
+    "title": "Ghost Networks: Auditing California’s Provider Directories",
+    "section": "What I found",
+    "text": "What I found\n\n\n\n\n\n\n\nCalifornia clinicians compared (listed in both directories)\n145,924\n\n\nAddress disagrees: mental health providers vs. everyone else\n59% vs. 48%\n\n\nGap after controlling for telehealth, solo practice, record age, number of sites and region\n+12.9 points (95% CI 12.1–13.6)\n\n\nWeb-verified disagreements that were real errors (weighted)\n52% (95% CI 38–65%)\n\n\nWhen only one source was wrong, it was the NPI Registry (weighted)\n83% (95% CI 69–96%)\n\n\n\n\nCounselors and marriage & family therapists mismatch most. Both could first bill Medicare only in January 2024, so their Medicare records are new while their NPI records may be years old (a hypothesis I didn’t test).\nTelehealth and solo practice don’t explain the gap. Mental health providers are far more likely to work solo (38% vs. 13%) and to offer telehealth (38% vs. 26%). Both are actually linked to lower odds of a mismatch (telehealth odds ratio 0.60), and a logistic regression holding them fixed, along with record age, number of sites and region, finds the gap gets slightly larger.\n\nThe NPI Registry is usually the stale source. Clinicians have to keep Medicare current to get paid, but nothing forces them to update their NPI record. Nearly half of California NPI records haven’t been touched in five or more years.\nSome clinicians are still listed where they trained. At one large county teaching hospital, 91% of the clinicians listed there in the NPI Registry show up somewhere else in Medicare, likely residents who graduated and moved on.\nMedicare lists telehealth company headquarters as practice locations. Several California therapists in my sample were listed at the same out-of-state billing addresses of online-therapy companies. A patient can’t walk into any of them. This is a narrower pattern than Medicare’s telehealth flag picks up."
+  },
+  {
+    "objectID": "projects/ghost-networks/index.html#how-i-did-it",
+    "href": "projects/ghost-networks/index.html#how-i-did-it",
+    "title": "Ghost Networks: Auditing California’s Provider Directories",
+    "section": "How I did it",
+    "text": "How I did it\n\nData: the full NPI Registry file (11 GB, 1.2M California records), Medicare’s Doctors & Clinicians file, the CMS teaching hospital list and Census ZIP-to-county files. All public.\nMatching: cleaned both sources’ addresses with the same rules (USPS abbreviations, punctuation, suite numbers) and scored similarity from 0 to 100. A clinician only counts as a mismatch if none of their NPI addresses matches any of their Medicare locations, and the result barely moves for any cutoff from 70 to 95.\nStatistics: logistic regression with robust standard errors and regional fixed effects; a stratified estimator for the verified sample, with Wilson intervals within each group.\nGround truth: a disagreement doesn’t prove either source is wrong. About half are clinicians who work at several sites. So I web-verified a stratified random sample of 100 mismatches (50 mental health, 50 other) against search results and employer pages, using AI-assisted lookups under fixed rules, and marked ambiguous cases unresolved instead of guessing. Mental health is only 16% of mismatches but half the sample, so statewide rates are reweighted. The real-error rate is about the same in both groups (53% vs. 51%).\nPrivacy: the dashboard shows only aggregates, and groups under 30 clinicians are hidden. No individual provider is named anywhere in the project.\nStack: Python, DuckDB, Polars, statsmodels, Plotly, Streamlit."
+  },
+  {
+    "objectID": "projects/ghost-networks/index.html#limitations-and-whats-next",
+    "href": "projects/ghost-networks/index.html#limitations-and-whats-next",
+    "title": "Ghost Networks: Auditing California’s Provider Directories",
+    "section": "Limitations and what’s next",
+    "text": "Limitations and what’s next\nOnly clinicians who bill Medicare can be compared, and the verified sample is small (73 resolved cases), so the error rate is the least certain number. Next, I plan to add real insurer directories, which plans now have to publish through public APIs, to see whether these errors flow through to the directories patients actually use."
+  },
+  {
+    "objectID": "projects/wemech-outreach/index.html",
+    "href": "projects/wemech-outreach/index.html",
+    "title": "WEMech STEM Outreach",
+    "section": "",
+    "text": "Since October 2025 I’ve been a Project Lead at WEMech, where I lead STEM education activities for K-8 students.\nA fuller write-up is coming soon."
+  }
+]
