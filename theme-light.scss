@@ -1,0 +1,23 @@
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+$body-bg: #fbfbf9;
+$body-color: #191a1c;
+$primary: #257de0;
+$link-color: #1c69c2;
+$secondary: #5f6368;
+$border-color: #e3e3df;
+$navbar-bg: #fbfbf9;
+$navbar-fg: #3c3f44;
+$navbar-hl: #000000;
+$footer-bg: #fbfbf9;
+$font-family-sans-serif: "Inter", system-ui, -apple-system, sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, monospace;
+$title-banner-bg: #f1f1ed;
+$title-banner-color: #191a1c;
+
+/*-- scss:rules --*/
+:root {
+  --px-bg: #fbfbf9; --px-surface: #ffffff; --px-line: #e3e3df; --px-ink: #191a1c; --px-muted: #5f6368;
+  --px-blue: #257de0; --px-orange: #e8621d; --px-shadow: #191a1c;
+  --px-l0: #e4e4e0; --px-l1: #d3e4f8; --px-l2: #a6c9f0; --px-l3: #6aa6e8; --px-l4: #2f82e0; --px-l5: #15549f;
+}

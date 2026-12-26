@@ -12,6 +12,9 @@ website:
 
 format:
   html:
-    theme: cosmo
+    theme:
+      dark: [cosmo, theme-dark.scss]
+      light: [cosmo, theme-light.scss]
     css: styles.css
     toc: true
+    smooth-scroll: true
