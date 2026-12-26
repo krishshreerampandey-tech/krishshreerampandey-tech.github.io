@@ -21,14 +21,14 @@ So I asked: **how often do those two sources disagree about where a California c
 | California clinicians compared (listed in both directories) | **145,924** |
 | Address disagrees: mental health providers vs. everyone else | **59% vs. 48%** |
 | Gap after controlling for telehealth, solo practice, record age, number of sites and region | **+12.9 points** (95% CI 12.1–13.6) |
-| Hand-checked disagreements that were real errors | **52%** (95% CI 41–63%) |
-| When only one source was wrong, it was the NPI Registry | **79%** (95% CI 63–90%) |
+| Web-verified disagreements that were real errors (weighted) | **52%** (95% CI 38–65%) |
+| When only one source was wrong, it was the NPI Registry (weighted) | **83%** (95% CI 69–96%) |
 
 ![](bh_types.png){fig-alt="Horizontal bar chart: counselors 73%, marriage and family therapists 64%, clinical social workers 64%, psychiatric nurse practitioners 57%, psychiatrists 53%, psychologists 50%, compared with 48% for all other clinicians."}
 
-**Counselors and marriage & family therapists mismatch most.** Both could first bill Medicare in January 2024, and many enrolled through telehealth platforms, which may explain it (a hypothesis I didn't test).
+**Counselors and marriage & family therapists mismatch most.** Both could first bill Medicare only in January 2024, so their Medicare records are new while their NPI records may be years old (a hypothesis I didn't test).
 
-**Telehealth and solo practice don't explain the gap.** Mental health providers are far more likely to work solo (38% vs. 13%) and to offer telehealth (38% vs. 26%). A logistic regression holding those fixed, along with record age, number of sites and region, finds the gap gets slightly *larger*.
+**Telehealth and solo practice don't explain the gap.** Mental health providers are far more likely to work solo (38% vs. 13%) and to offer telehealth (38% vs. 26%). Both are actually linked to *lower* odds of a mismatch (telehealth odds ratio 0.60), and a logistic regression holding them fixed, along with record age, number of sites and region, finds the gap gets slightly *larger*.
 
 ![](staleness.png){fig-alt="Line chart: address disagreement rises with years since the NPI record was last updated, and is consistently about 10 to 15 points higher for behavioral health than for all other clinicians."}
 
@@ -36,14 +36,14 @@ So I asked: **how often do those two sources disagree about where a California c
 
 **Some clinicians are still listed where they trained.** At one large county teaching hospital, 91% of the clinicians listed there in the NPI Registry show up somewhere else in Medicare, likely residents who graduated and moved on.
 
-**Medicare lists telehealth company headquarters as practice locations.** Several California therapists in my sample were listed at the same out-of-state billing addresses of online-therapy companies. A patient can't walk into any of them.
+**Medicare lists telehealth company headquarters as practice locations.** Several California therapists in my sample were listed at the same out-of-state billing addresses of online-therapy companies. A patient can't walk into any of them. This is a narrower pattern than Medicare's telehealth flag picks up.
 
 ## How I did it
 
 - **Data:** the full NPI Registry file (11 GB, 1.2M California records), Medicare's Doctors & Clinicians file, the CMS teaching hospital list and Census ZIP-to-county files. All public.
 - **Matching:** cleaned both sources' addresses with the same rules (USPS abbreviations, punctuation, suite numbers) and scored similarity from 0 to 100. A clinician only counts as a mismatch if *none* of their NPI addresses matches *any* of their Medicare locations, and the result barely moves for any cutoff from 70 to 95.
-- **Statistics:** logistic regression with robust standard errors and regional fixed effects; Wilson confidence intervals for the verified sample.
-- **Ground truth:** a disagreement doesn't prove either source is wrong. About half are clinicians who work at several sites. So I hand-checked a random sample of 100 mismatches against employer pages and independent listings, and marked ambiguous cases unresolved instead of guessing.
+- **Statistics:** logistic regression with robust standard errors and regional fixed effects; a stratified estimator for the verified sample, with Wilson intervals within each group.
+- **Ground truth:** a disagreement doesn't prove either source is wrong. About half are clinicians who work at several sites. So I web-verified a stratified random sample of 100 mismatches (50 mental health, 50 other) against search results and employer pages, using AI-assisted lookups under fixed rules, and marked ambiguous cases unresolved instead of guessing. Mental health is only 16% of mismatches but half the sample, so statewide rates are reweighted. The real-error rate is about the same in both groups (53% vs. 51%).
 - **Privacy:** the dashboard shows only aggregates, and groups under 30 clinicians are hidden. No individual provider is named anywhere in the project.
 - **Stack:** Python, DuckDB, Polars, statsmodels, Plotly, Streamlit.
 
