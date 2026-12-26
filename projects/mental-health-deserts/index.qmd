@@ -47,4 +47,4 @@ resources:
 
 Only Medicare-listed prescribers are counted, so clinicians who see only private or Medi-Cal patients are missing, and listing doesn't mean a clinician is accepting new patients. Providers across the Nevada, Oregon and Arizona borders aren't included, which overstates deserts near the state line (Lake Tahoe and the Colorado River area). Telehealth can close some gaps, but most medication management still needs an in-person visit at some point.
 
-
+[Code on GitHub](https://github.com/krishshreerampandey-tech/mental-health-deserts){.px-btn}
